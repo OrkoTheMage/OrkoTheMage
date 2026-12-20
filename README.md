@@ -3,15 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="mailto:aeryngrindle@gmail.com"><img src="https://img.shields.io/badge/email-aeryngrindle@gmail.com-39ff14?style=flat-square&labelColor=050608&logo=gmail" alt="Email" /></a>
-  <a href="https://linkedin.com/in/aeryn-grindle-5730002b5"><img src="https://img.shields.io/badge/LinkedIn-aeryn_grindle-5aa1e8?style=flat-square&labelColor=050608&logo=linkedin" alt="LinkedIn" /></a>
-  <a href="https://www.robust.computer/"><img src="https://img.shields.io/badge/studio-robust.computer-d0c096?style=flat-square&labelColor=050608" alt="Robust Computer" /></a>
-  <a href="https://grue.vercel.app/"><img src="https://img.shields.io/badge/portfolio-grue.vercel.app-ff7043?style=flat-square&labelColor=050608" alt="Portfolio" /></a>
-  <a href="https://github.com/OrkoTheMage"><img src="https://img.shields.io/badge/github-OrkoTheMage-b388ff?style=flat-square&labelColor=050608&logo=github" alt="GitHub" /></a>
-</p>
-
-<p align="center">
-  <em>Full stack software engineer building production web platforms, plus the tools, games and terminals that live alongside them.</em>
+  <a href="mailto:aeryngrindle@gmail.com"><img src="./assets/badges/email.svg" alt="email aeryngrindle@gmail.com" height="20" /></a>
+  <a href="https://linkedin.com/in/aeryn-grindle-5730002b5"><img src="./assets/badges/linkedin.svg" alt="LinkedIn" height="20" /></a>
+  <a href="https://www.robust.computer/"><img src="./assets/badges/studio.svg" alt="Robust Computer studio" height="20" /></a>
+  <a href="https://grue.vercel.app/"><img src="./assets/badges/portfolio.svg" alt="Grue portfolio" height="20" /></a>
+  <a href="https://github.com/OrkoTheMage"><img src="./assets/badges/github.svg" alt="GitHub OrkoTheMage" height="20" /></a>
 </p>
 
 ---
@@ -23,14 +19,7 @@ React and Next.js on the front, Express, MongoDB and Python/Flask behind them. I
 [**Robust Computer**](https://www.robust.computer/), a development studio where I ship client platforms
 on the same stack I use to run my own tools.
 
-Most of my work lives in the seams. The four-tier RBAC model that decides who can open a tax document.
-The build-time prerender pass that makes a route serve the correct social card to a crawler that never
-executes JavaScript. The publishing pipeline that refuses to let a stale RSS file ship. I care about the
-parts a user never sees and about infrastructure that doesn't wake anyone up at 3 a.m.
-
-I've been building in public since 2022: a text adventure with a 150-verb command parser, a portfolio
-that runs as a shell, terminal tools for network engineers, and card games with no build step and no
-dependencies.
+I've been building in public since 2022, working in the open on platforms, tooling and side projects.
 
 ```text
 C:\> TYPE AERYN.TXT
@@ -46,15 +35,12 @@ C:\> TYPE AERYN.TXT
 
 ## <img src="./assets/icons/personal.svg" alt="Personal" width="20" height="20"> Personal
 
-| | |
+| Aspect | Detail |
 |---|---|
-| **Based in** | Houston, TX, working remotely with UK and US clients |
 | **Studio** | Founder & Resident Developer at Robust Computer (Jan 2024 - Present) |
 | **Independent** | Games, terminal tools and developer tooling (Nov 2022 - Present) |
 | **Networking** | CCNA-level network engineering training with Northstar Technologies (Feb - Jun 2026) |
-| **Currently** | Shipping the studio's *Field Notes* publishing engine, hardened client portals, and a terminal that pretends to be a filesystem |
-| **Looking for** | Full stack roles and contract platform work, especially anything with real security requirements or an unusual interface |
-| **Off the clock** | Text adventures, tabletop scorekeeping, ASCII art, and diagrams that make routing make sense |
+| **Off the clock** | Tabletop games, ASCII art, diagrams, retro hardware/software and physical media|
 
 ---
 
@@ -70,31 +56,17 @@ C:\> TYPE AERYN.TXT
 | [**In-Between**](https://github.com/Homies-LLC/In-Between) | A card game with three modes (In-Between, Classic, Texas Hold'em), card art, audio and a retro arcade front end. | Vanilla JS · HTML · CSS |
 | [**JS-Presenter**](https://github.com/OrkoTheMage/JS-Presenter) | A slide-deck framework where every slide is a React component, with transitions, a drawing overlay for live annotation, speaker notes and a progress tracker. | React 18 · Vite 5 · Tailwind CSS · Emotion |
 | [**CLI-Presenter**](https://github.com/OrkoTheMage/CLI-Presenter) | Terminal presentations for network engineering: protocol diagrams rendered as ASCII with keyboard-driven navigation and an STP example deck. | Node.js · blessed · chalk · enquirer |
-| [**Zung Jung Mahjong**](https://github.com/OrkoTheMage/zung-jung-mahjong-score-tracker) | Scorekeeping for the tile game: player rows, score entry, a winning-hand form and score calculation. | Next.js 13 · React 18 · Emotion · Tailwind · framer-motion |
-| [**Orko's To-Do Tool**](https://github.com/OrkoTheMage/orkos-todo-tool) | A packaged Python todo CLI (add, mark urgent, schedule, update) with themed terminal output and keyboard-driven workflows. | Python 3 · `pyproject.toml` · MIT |
+| [**Venture**](https://github.com/OrkoTheMage/Venture) | A terminal RPG management engine: layered modules for logic, UI and utilities, interconnected quests, events, classes and combat, with persistent save state. | Python 3 |
+| [**Orko's To-Do Tool**](https://github.com/OrkoTheMage/Orkos-ToDo-Tool) | A packaged Python todo CLI (add, mark urgent, schedule, update) with themed terminal output and keyboard-driven workflows. | Python 3 · `pyproject.toml` · MIT |
 
 ### Client work
 
-Code is under NDA or private. The shipped sites are public.
+Most of what I build is for clients, under NDA, so the details live in my resume and on LinkedIn
+rather than here. The work spans professional services, healthcare, SaaS and property: a self-service
+portal with role-based access control and document management, a clinical platform used across
+hundreds of sites, a marketing site with a 3D experience, and a property site with a maps locator.
 
-- [**Premier Tax & Accounting Services**](https://premier-tax-accounting.com) · [client portal](https://portal.premier-tax-accounting.com):
-  a three-application estate (marketing site, secure client portal, REST API) delivered on a
-  fixed-scope contract and owned end to end. Replaced third-party document sharing for **300+ users**
-  with **four-tier RBAC** (client / admin / owner / system admin) enforced server-side on every
-  mutating route; document management on MongoDB GridFS with version history and delete-after-download
-  access control; TOTP two-factor authentication with per-session step-up re-auth; a threaded
-  staff-to-client inbox; an email broadcast console with quotas, per-recipient delivery tracking and
-  resend recovery; and an operator-facing audit trail with actor/IP attribution on a one-year retention
-  window.
-- **Champion Health Plus**: a UK medical platform on a Next.js + MongoDB Atlas monolith. Referral
-  dashboards across 800+ clinics that cut reporting turnaround by **~70-90%**, a REST API layer
-  spanning referrals, sessions, tasks, reports, referring parties and statistics, analytics and
-  reporting, admin tooling, and Cypress E2E coverage.
-- **GOQR**: a QR analytics platform. A Next.js monolith landing and splash experience with a React
-  Three Fiber 3D scene, plus a live subscription and booking platform that lifted conversion
-  **~24-40%** and cut manual handling **~60%**.
-- **McDuffie Place Apartments**: a Next.js App Router site with a Leaflet and Google Maps property
-  locator, masonry gallery and smooth-scroll navigation.
+Happy to walk through any of it on request.
 
 ---
 
@@ -116,14 +88,12 @@ Code is under NDA or private. The shipped sites are public.
 
 ## <img src="./assets/icons/contact.svg" alt="Contact" width="20" height="20"> Contact
 
-| | |
+| Channel | Link |
 |---|---|
 | **Email** | [aeryngrindle@gmail.com](mailto:aeryngrindle@gmail.com) |
-| **Phone** | +1 (281) 759-2177 |
 | **LinkedIn** | [linkedin.com/in/aeryn-grindle-5730002b5](https://linkedin.com/in/aeryn-grindle-5730002b5) |
 | **Studio** | [robust.computer](https://www.robust.computer/) |
 | **Portfolio** | [grue.vercel.app](https://grue.vercel.app/) |
-| **GitHub** | [github.com/OrkoTheMage](https://github.com/OrkoTheMage) |
 
 **Always happy to talk about** platform architecture, RBAC and session security, publishing pipelines,
 terminal UIs, text adventure parsers, or anything that renders a network diagram as ASCII.
