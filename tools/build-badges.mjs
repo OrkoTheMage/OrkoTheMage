@@ -56,6 +56,7 @@ const measure = (text) => {
    comes from simple-icons v8, the last release that carried the mark.
      gmail    https://cdn.simpleicons.org/gmail
      linkedin https://cdn.jsdelivr.net/npm/simple-icons@8.0.0/icons/linkedin.svg
+     kofi     https://cdn.simpleicons.org/kofi
    A truncated path renders as a blob, so each one is checked for a closed
    path before it is used. */
 const ICONS = {
@@ -66,6 +67,10 @@ const ICONS = {
   linkedin: {
     color: '#0A66C2',
     path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+  },
+  kofi: {
+    color: '#FF6433',
+    path: 'M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298',
   },
 };
 
@@ -84,6 +89,7 @@ const BADGES = [
   { name: 'linkedin', label: 'LinkedIn', message: 'aeryn-grindle', icon: ICONS.linkedin },
   { name: 'studio', label: 'studio', message: 'robust.computer', icon: { file: 'studio-icon.png' } },
   { name: 'portfolio', label: 'portfolio', message: 'grue.vercel.app', icon: { file: 'portfolio-icon.png' } },
+  { name: 'kofi', label: 'ko-fi', message: 'orkothemage', icon: ICONS.kofi },
 ];
 
 const dataUri = (file) =>

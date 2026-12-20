@@ -546,6 +546,8 @@ if (args.includes('--check')) {
   need(profile.studio, 'studio');
   need(profile.email, 'email');
   need(profile.github.replace('GITHUB.COM/', ''), 'github');
+  need(profile.codewars, 'codewars');
+  need(profile.kofi, 'kofi');
   for (const p of profile.projects) need(p.readme || p.name, 'project');
   if (missing.length) {
     console.error(
