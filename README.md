@@ -81,17 +81,17 @@ Happy to walk through any of it on request.
 
 ## <img src="./assets/icons/stack-v3.svg" alt="Stack" width="19" height="20"> Stack
 
-**Frontend**: React · Next.js (App Router) · TypeScript · JavaScript (ES6+) · Tailwind CSS · Emotion · Vite · React Three Fiber · react-spring · Leaflet & Google Maps · Component architecture · State management · i18n / localization · Responsive design · Accessibility & semantic HTML
+**Frontend**: React · Next.js (App Router) · TypeScript · Tailwind CSS · Vite · React Three Fiber
 
-**Backend**: Node.js · Express · Python · Flask · REST APIs · MongoDB · Mongoose · GridFS · PyMongo · SQL · RBAC · Authentication · JWT & httpOnly cookie sessions · CSRF protection · MFA (TOTP) · Rate limiting · Helmet / CSP / HSTS · CORS · File upload & streaming · Email broadcasting & transactional email · Audit logging · Scheduled jobs · AWS S3
+**Backend**: Node.js · Express · Python · Flask · MongoDB · Mongoose · REST · SQL
 
-**Engineering**: End-to-end testing (Cypress) · Headless browser testing · Smoke test suites · Static prerendering · Deployment (Vercel · Railway) · DNS & domain management · Monorepo architecture · Feature flags & experimentation · White-label multi-tenancy · Git & release management · SEO · JSON-LD structured data · Performance optimization · Technical documentation
+**Engineering**: RBAC · JWT & cookie sessions · MFA (TOTP) · CSRF · Rate limiting · AWS S3 · Cypress · Vercel · Railway
 
-**Automation & AI**: AI-assisted development · LLM integration · Agentic Workflows · Agent Harnesses · Prompt engineering · Rule-based systems · Feed generation & validation · Data ingestion pipelines · Error monitoring (Sentry) · DKIM / DMARC
+**Automation & AI**: LLM integration · Agentic workflows · Agent harnesses · Prompt engineering · Feed generation & validation · Sentry
 
-**Networking**: OSPF · BGP · EIGRP · VLAN & trunking · STP · EtherChannel · HSRP · NAT · DHCP · ACLs · IPsec · GRE · Route maps
+**Networking**: OSPF · BGP · VLAN & trunking · STP · NAT · ACLs
 
-**Integrations**: Calendly · Facebook Pixel · Mailjet · Resend · Mailpit · PostHog
+**Integrations**: Calendly · PostHog · Resend · Mailjet · Mailpit
 
 ---
 
@@ -107,7 +107,3 @@ Happy to walk through any of it on request.
 **Always happy to talk about** platform architecture, publishing pipelines, terminal UIs, text adventures (MUDS), or anything that renders in ASCII, 
 
 ---
-
-<p align="center">
-  <sub>Built with a lot of coffee and a consistent commitment to writing the tests.</sub>
-</p>
