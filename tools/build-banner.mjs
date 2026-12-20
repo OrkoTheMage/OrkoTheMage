@@ -132,6 +132,9 @@ class Screen {
    * Block-character art, drawn in pixel units. The half blocks (▀ ▄) are
    * resolved to the top and bottom halves of their cell, so the artwork
    * lands the way it looks in a terminal.
+   *
+   * `y` may be a function of the art's height, which lets the caller solve
+   * for an exact position once the padded height is known.
    */
   ascii(lines, { cell = 4, x = 0, y = 0, solid = P.hot, shade = P.body }) {
     const rows = lines.slice();
@@ -190,12 +193,14 @@ class Screen {
       }
     }
 
+    const origin = typeof y === 'function' ? y(draw.length * cell) : y;
+
     for (let r = 0; r < draw.length; r++) {
       for (let c = first; c <= last; c++) {
         const ch = draw[r][c];
         if (!ch || ch === ' ') continue;
         const px = left + (c - first) * cell;
-        const top = y + r * cell;
+        const top = origin + r * cell;
         if (ch === '█' || ch === '#') {
           this.rects.push({ color: solid, x: px, y: top, w: cell, h: cell });
         } else if (ch === '▀') {
@@ -215,8 +220,7 @@ class Screen {
         }
       }
     }
-    return { left, width: artWidth, height: draw.length * cell };
-  }
+    return { left, width: artWidth, height: draw.length * cell };  }
 
   /** framed interior row */
   row(text, color = P.body) {
@@ -303,6 +307,7 @@ function layoutCard() {
   s.blank();
   s.blank();
   s.blank();
+  const roleRow = s.rows.length; // the header text lands on this row
   s.row(
     `  ${profile.role}   ·   ${profile.studio}   ·   ${profile.location}`,
     P.hot,
@@ -322,12 +327,28 @@ function layoutCard() {
   s.border('└', '─', '┘');
   s.bare(' C:\\> ', P.hot);
 
-  // the name, drawn from assets/ascii-2.txt, sized down to fit the screen
+  // the name, drawn from the art file, sized down to fit the screen
   const art = fs
     .readFileSync(path.join(ROOT, 'assets', profile.art || 'ascii.txt'), 'utf8')
     .replace(/\n$/, '')
     .split('\n');
-  s.ascii(art, { cell: 5, x: 'center', y: 16, solid: P.body, shade: P.dim });
+
+  /**
+   * The art is centred in the band so the gap above it (frame rule to the
+   * top of the art) is the same size as the gap below it (bottom of the art
+   * to the header text). The frame's top rule sits on row 5 of its cell and
+   * the art's top edge is a lower-half block, hence the half-cell offset.
+   */
+  const FRAME_RULE_Y = 5;
+  const ART_HALF = 2; // floor(cell / 2) for a 5px cell
+  s.ascii(art, {
+    cell: 5,
+    x: 'center',
+    y: (height) =>
+      Math.round((roleRow * CELL_H - height + FRAME_RULE_Y - ART_HALF) / 2),
+    solid: P.body,
+    shade: P.dim,
+  });
   return s;
 }
 
