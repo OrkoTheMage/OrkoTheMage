@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Aeryn Grindle, Full Stack Software Engineer" width="600" />
+  <img src="./assets/banner.svg" alt="Aeryn Grindle, Full Stack Software Engineer" width="750" />
 </p>
 
 <p align="center">
   <a href="mailto:aeryngrindle@gmail.com"><img src="https://img.shields.io/badge/email-aeryngrindle@gmail.com-39ff14?style=flat-square&labelColor=050608&logo=gmail" alt="Email" /></a>
   <a href="https://linkedin.com/in/aeryn-grindle-5730002b5"><img src="https://img.shields.io/badge/LinkedIn-aeryn_grindle-5aa1e8?style=flat-square&labelColor=050608&logo=linkedin" alt="LinkedIn" /></a>
-  <a href="https://www.robust.computer/"><img src="https://img.shields.io/badge/studio-robust.computer-2ea043?style=flat-square&labelColor=050608" alt="Robust Computer" /></a>
-  <a href="https://grue.vercel.app/"><img src="https://img.shields.io/badge/portfolio-grue.vercel.app-39ff14?style=flat-square&labelColor=050608" alt="Portfolio" /></a>
-  <a href="https://github.com/OrkoTheMage"><img src="https://img.shields.io/badge/github-OrkoTheMage-d9ffca?style=flat-square&labelColor=050608&logo=github" alt="GitHub" /></a>
+  <a href="https://www.robust.computer/"><img src="https://img.shields.io/badge/studio-robust.computer-d0c096?style=flat-square&labelColor=050608" alt="Robust Computer" /></a>
+  <a href="https://grue.vercel.app/"><img src="https://img.shields.io/badge/portfolio-grue.vercel.app-ff7043?style=flat-square&labelColor=050608" alt="Portfolio" /></a>
+  <a href="https://github.com/OrkoTheMage"><img src="https://img.shields.io/badge/github-OrkoTheMage-b388ff?style=flat-square&labelColor=050608&logo=github" alt="GitHub" /></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ---
 
-## <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vertical-align="-4" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 9 9 12 6 15"/><line x1="11" y1="15" x2="17" y2="15"/></svg> Bio
+## <img src="./assets/icons/bio.svg" alt="Bio" width="20" height="20"> Bio
 
 I'm **Aeryn Grindle**, a full stack engineer based in **Houston, TX**. I build web platforms end to end:
 React and Next.js on the front, Express, MongoDB and Python/Flask behind them. I run
@@ -44,7 +44,7 @@ C:\> TYPE AERYN.TXT
 
 ---
 
-## <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vertical-align="-4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Personal
+## <img src="./assets/icons/personal.svg" alt="Personal" width="20" height="20"> Personal
 
 | | |
 |---|---|
@@ -58,7 +58,7 @@ C:\> TYPE AERYN.TXT
 
 ---
 
-## <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vertical-align="-4" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Projects
+## <img src="./assets/icons/projects.svg" alt="Projects" width="20" height="20"> Projects
 
 ### Open source
 
@@ -98,7 +98,7 @@ Code is under NDA or private. The shipped sites are public.
 
 ---
 
-## <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vertical-align="-4" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg> Stack
+## <img src="./assets/icons/stack.svg" alt="Stack" width="20" height="20"> Stack
 
 **Frontend**: React · Next.js (App Router) · TypeScript · JavaScript (ES6+) · Tailwind CSS · Emotion · Vite · React Three Fiber · react-spring · Leaflet & Google Maps · Component architecture · State management · i18n / localization · Responsive design · Accessibility & semantic HTML
 
@@ -114,7 +114,7 @@ Code is under NDA or private. The shipped sites are public.
 
 ---
 
-## <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vertical-align="-4" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Contact
+## <img src="./assets/icons/contact.svg" alt="Contact" width="20" height="20"> Contact
 
 | | |
 |---|---|

@@ -448,7 +448,7 @@ function buildSvg(font, screen) {
     .map(([color, list]) => `    <path fill="${color}" d="${pathFor(list)}"/>`)
     .join('\n');
 
-  // blinking block cursor, sitting just after the last character printed
+  // blinking block cursor, sitting clear of the last character printed
   const last = screen.rows[screen.rows.length - 1];
   let cursorCol = -1;
   for (let i = last.length - 1; i >= 0; i--) {
@@ -457,8 +457,9 @@ function buildSvg(font, screen) {
       break;
     }
   }
+  const CARET_GAP = 1; // blank columns between the prompt and the caret
   const cursor = {
-    x: (cursorCol + 1) * CELL_W,
+    x: (cursorCol + 1 + CARET_GAP) * CELL_W,
     y: (screen.rows.length - 1) * CELL_H,
   };
 
