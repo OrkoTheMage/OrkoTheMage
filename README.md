@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Aeryn Grindle, Full Stack Software Engineer" width="750" />
+  <img src="./assets/banner-v2.svg" alt="Aeryn Grindle, Full Stack Software Engineer" width="750" />
 </p>
 
 <p align="center">
