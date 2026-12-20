@@ -128,33 +128,57 @@ class Screen {
     this.rects = [];
   }
 
-  /** free-standing pixel art (block characters), drawn in pixel units */
+  /**
+   * Block-character art, drawn in pixel units. The half blocks (▀ ▄) are
+   * resolved to the top and bottom halves of their cell, so the artwork
+   * lands the way it looks in a terminal.
+   */
   ascii(lines, { cell = 4, x = 0, y = 0, solid = P.hot, shade = P.body }) {
-    const cols = Math.max(...lines.map((l) => l.length));
-    const width = cols * cell;
-    const left = x === 'center' ? Math.round((COLS * CELL_W - width) / 2) : x;
-    for (let r = 0; r < lines.length; r++) {
-      for (let c = 0; c < lines[r].length; c++) {
-        const ch = lines[r][c];
-        const px = left + c * cell;
-        const py = y + r * cell;
+    const rows = lines.slice();
+    while (rows.length && rows[rows.length - 1].trim() === '') rows.pop();
+    while (rows.length && rows[0].trim() === '') rows.shift();
+    const width = Math.max(...rows.map((l) => l.length));
+    let first = width;
+    let last = -1;
+    for (let c = 0; c < width; c++) {
+      if (rows.some((l) => l[c] && l[c] !== ' ')) {
+        first = Math.min(first, c);
+        last = Math.max(last, c);
+      }
+    }
+    if (last < first) return { left: 0, width: 0, height: 0 };
+
+    const cols = last - first + 1;
+    const artWidth = cols * cell;
+    const left = x === 'center' ? Math.round((COLS * CELL_W - artWidth) / 2) : x;
+    const half = Math.max(1, Math.floor(cell / 2));
+
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = first; c <= last; c++) {
+        const ch = rows[r][c];
+        if (!ch || ch === ' ') continue;
+        const px = left + (c - first) * cell;
+        const top = y + r * cell;
         if (ch === '█' || ch === '#') {
-          this.rects.push({ color: solid, x: px, y: py, w: cell, h: cell });
+          this.rects.push({ color: solid, x: px, y: top, w: cell, h: cell });
+        } else if (ch === '▀') {
+          this.rects.push({ color: solid, x: px, y: top, w: cell, h: half });
+        } else if (ch === '▄') {
+          this.rects.push({ color: solid, x: px, y: top + half, w: cell, h: cell - half });
         } else if (ch === '░' || ch === '▒') {
           // 50% dither, the way a DOS shade character reads on a phosphor
-          const half = Math.max(1, Math.floor(cell / 2));
-          this.rects.push({ color: shade, x: px, y: py, w: half, h: half });
+          this.rects.push({ color: shade, x: px, y: top, w: half, h: half });
           this.rects.push({
             color: shade,
             x: px + half,
-            y: py + half,
+            y: top + half,
             w: cell - half,
             h: cell - half,
           });
         }
       }
     }
-    return { left, width, height: lines.length * cell };
+    return { left, width: artWidth, height: rows.length * cell };
   }
 
   /** framed interior row */
@@ -260,12 +284,12 @@ function layoutCard() {
   s.border('└', '─', '┘');
   s.bare(' C:\\> ', P.hot);
 
-  // the name, drawn from assets/ascii.txt, sized down to fit the screen
+  // the name, drawn from assets/ascii-2.txt, sized down to fit the screen
   const art = fs
-    .readFileSync(path.join(ROOT, 'assets', 'ascii.txt'), 'utf8')
+    .readFileSync(path.join(ROOT, 'assets', profile.art || 'ascii.txt'), 'utf8')
     .replace(/\n$/, '')
     .split('\n');
-  s.ascii(art, { cell: 4, x: 'center', y: 20, solid: P.body, shade: P.dim });
+  s.ascii(art, { cell: 5, x: 'center', y: 16, solid: P.body, shade: P.dim });
   return s;
 }
 
@@ -398,7 +422,7 @@ function buildSvg(font, screen) {
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <pattern id="scanlines" width="1" height="2" patternUnits="userSpaceOnUse">
-      <rect width="1" height="1" fill="#000" fill-opacity="0.16"/>
+      <rect width="1" height="1" fill="#000" fill-opacity="0.3"/>
     </pattern>
     <filter id="bloom" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="3.4" result="wide"/>

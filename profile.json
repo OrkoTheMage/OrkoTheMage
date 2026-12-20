@@ -4,15 +4,16 @@
   "studio": "ROBUST COMPUTER",
   "location": "HOUSTON, TX",
   "handle": "ORKO_THEMAGE",
+  "art": "ascii-2.txt",
   "tagline": "I BUILD PRODUCTION WEB PLATFORMS, SECURE PORTALS, TERMINAL TOOLS AND GAMES",
   "email": "AERYNGRINDLE@GMAIL.COM",
   "linkedin": "/IN/AERYN-GRINDLE",
   "portfolio": "GRUE.VERCEL.APP",
   "github": "GITHUB.COM/ORKOTHEMAGE",
   "stack": [
-    "REACT \u00b7 NEXTJS \u00b7 TYPESCRIPT \u00b7 EXPRESS \u00b7 MONGO \u00b7 PYTHON \u00b7 FLASK",
-    "TAILWIND \u00b7 VITE \u00b7 REST \u00b7 RBAC \u00b7 JWT \u00b7 CSRF \u00b7 TOTP \u00b7 CYPRESS",
-    "VERCEL \u00b7 RAILWAY \u00b7 DNS \u00b7 SEO \u00b7 SENTRY"
+    "REACT · NEXTJS · TYPESCRIPT · EXPRESS · MONGO · PYTHON · FLASK",
+    "TAILWIND · VITE · REST · RBAC · JWT · CSRF · TOTP · CYPRESS",
+    "VERCEL · RAILWAY · DNS · SEO · SENTRY"
   ],
   "projects": [
     {
