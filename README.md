@@ -9,6 +9,11 @@
   <a href="https://grue.vercel.app/"><img src="./assets/badges/portfolio.svg" alt="Grue portfolio" height="20" /></a>
 </p>
 
+<p align="center">
+  <a href="https://www.codewars.com/users/OrkoTheMage"><img src="https://www.codewars.com/users/OrkoTheMage/badges/small" alt="Codewars: 8 kyu, 19 honor" height="20" /></a>
+  <a href="https://ko-fi.com/orkothemage"><img src="./assets/badges/kofi.svg" alt="Support my dev work on Ko-fi" height="20" /></a>
+</p>
+
 ---
 
 ## <img src="./assets/icons/bio-v3.svg" alt="Bio" width="25" height="20"> Bio
@@ -103,6 +108,8 @@ Happy to walk through any of it on request.
 | **LinkedIn** | [linkedin.com/in/aeryn-grindle-5730002b5](https://linkedin.com/in/aeryn-grindle-5730002b5) |
 | **Studio** | [robust.computer](https://www.robust.computer/) |
 | **Portfolio** | [grue.vercel.app](https://grue.vercel.app/) |
+| **Codewars** | [codewars.com/users/OrkoTheMage](https://www.codewars.com/users/OrkoTheMage) |
+| **Ko-fi** | [ko-fi.com/orkothemage](https://ko-fi.com/orkothemage) |
 
 **Always happy to talk about** platform architecture, publishing pipelines, terminal UIs, text adventures (MUDS), or anything that renders in ASCII, 
 
