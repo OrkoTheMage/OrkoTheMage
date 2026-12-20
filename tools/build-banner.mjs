@@ -313,7 +313,7 @@ function layoutCard() {
   s.blank();
   const roleRow = s.rows.length; // the header text lands on this row
   s.row(
-    `  ${profile.role}   ·   ${profile.studio}   ·   ${profile.location}`,
+    `  ${profile.role}   ·   ${profile.name}   ·   ${profile.location}`,
     P.hot,
   );
   s.border('├', '─', '┤');
