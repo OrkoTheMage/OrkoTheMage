@@ -11,9 +11,9 @@
   "portfolio": "GRUE.VERCEL.APP",
   "github": "GITHUB.COM/ORKOTHEMAGE",
   "stack": [
-    "REACT · NEXTJS · TYPESCRIPT · EXPRESS · MONGO · PYTHON · FLASK",
-    "TAILWIND · VITE · REST · RBAC · JWT · CSRF · TOTP · CYPRESS",
-    "VERCEL · RAILWAY · DNS · SEO · SENTRY"
+    "REACT · NEXTJS · TYPESCRIPT · JAVASCRIPT",
+    "NODE.JS · EXPRESS · MONGO",
+    "PYTHON · FLASK"
   ],
   "projects": [
     {
@@ -53,42 +53,16 @@
       "readme": "CLI-Presenter"
     },
     {
-      "name": "MAHJONG",
-      "desc": "SCOREKEEPER",
-      "stack": "NEXTJS REACT",
-      "readme": "Zung Jung Mahjong"
-    },
-    {
       "name": "TODO",
       "desc": "PACKAGED PYTHON TODO CLI",
       "stack": "PYTHON 3",
       "readme": "Orko's To-Do Tool"
-    }
-  ],
-  "clients": [
-    {
-      "name": "PREMIER-TAX",
-      "desc": "CPA PORTAL + SITE, 4-TIER RBAC",
-      "stack": "REACT MONGO",
-      "readme": "Premier Tax"
     },
     {
-      "name": "CHP",
-      "desc": "UK MEDICAL PLATFORM, 800+ CLINICS",
-      "stack": "NEXTJS MONGO",
-      "readme": "Champion Health Plus"
-    },
-    {
-      "name": "GOQR",
-      "desc": "QR ANALYTICS, R3F 3D LANDING",
-      "stack": "NEXTJS R3F",
-      "readme": "GOQR"
-    },
-    {
-      "name": "MCDUFFIE",
-      "desc": "APARTMENTS SITE + MAPS LOCATOR",
-      "stack": "NEXTJS LEAFLET",
-      "readme": "McDuffie"
+      "name": "VENTURE",
+      "desc": "TERMINAL RPG ENGINE, PERSISTENT SAVE STATE",
+      "stack": "PYTHON 3",
+      "readme": "Venture"
     }
   ]
 }
