@@ -87,7 +87,7 @@ Happy to walk through any of it on request.
 
 **Engineering**: End-to-end testing (Cypress) · Headless browser testing · Smoke test suites · Static prerendering · Deployment (Vercel · Railway) · DNS & domain management · Monorepo architecture · Feature flags & experimentation · White-label multi-tenancy · Git & release management · SEO · JSON-LD structured data · Performance optimization · Technical documentation
 
-**Automation & AI**: AI-assisted development · LLM integration · Prompt engineering · Rule-based systems · Feed generation & validation · Data ingestion pipelines · Error monitoring (Sentry) · DKIM / DMARC
+**Automation & AI**: AI-assisted development · LLM integration · Agentic Workflows · Agent Harnesses · Prompt engineering · Rule-based systems · Feed generation & validation · Data ingestion pipelines · Error monitoring (Sentry) · DKIM / DMARC
 
 **Networking**: OSPF · BGP · EIGRP · VLAN & trunking · STP · EtherChannel · HSRP · NAT · DHCP · ACLs · IPsec · GRE · Route maps
 
@@ -104,8 +104,7 @@ Happy to walk through any of it on request.
 | **Studio** | [robust.computer](https://www.robust.computer/) |
 | **Portfolio** | [grue.vercel.app](https://grue.vercel.app/) |
 
-**Always happy to talk about** platform architecture, RBAC and session security, publishing pipelines,
-terminal UIs, text adventure parsers, or anything that renders a network diagram as ASCII.
+**Always happy to talk about** platform architecture, publishing pipelines, terminal UIs, text adventures (MUDS), or anything that renders in ASCII, 
 
 ---
 
