@@ -99,18 +99,22 @@ function loadFont(file) {
 
   /**
    * 16 rows of one byte each (MSB = leftmost pixel).
-   * The console font draws box/block glyphs with stray marks in the last two
-   * rows (the feet of the double-line characters), which read as a dotted
-   * line on screen. Those rows are cleared for the box and block ranges.
+   * The console font draws the box-drawing characters with stray marks in
+   * the last two rows (the feet of the double-line characters), which read as
+   * a dotted line on screen. Those rows are cleared, except for the vertical
+   * stroke of the glyphs that have one, so the rules stay unbroken.
    */
   const bitmap = (ch) => {
     const cp = ch.codePointAt(0);
     const g = glyphFor(ch);
     const off = g * CELL_H;
     const rows = [];
-    const boxOrBlock = cp >= 0x2500 && cp <= 0x259f;
-    for (let r = 0; r < CELL_H; r++) {
-      rows.push(boxOrBlock && r >= 14 ? 0 : glyphData[off + r]);
+    for (let r = 0; r < CELL_H; r++) rows.push(glyphData[off + r]);
+    if (cp >= 0x2500 && cp <= 0x257f) {
+      const hasStem = (rows[13] & 0x18) !== 0; // columns 3 and 4
+      for (let r = 14; r < CELL_H; r++) {
+        rows[r] = hasStem ? rows[r] & 0x18 : 0;
+      }
     }
     return rows;
   };
@@ -278,7 +282,7 @@ function layoutListing() {
   s.row(`  ${'NAME'.padEnd(16)} ${'TYPE'.padEnd(4)} ${'DESCRIPTION'.padEnd(38)} STACK`);
   for (const p of profile.projects) s.row(dirLine(p));
   s.row('C:\\> DIR C:\\CLIENTS', P.hot);
-  for (const c of profile.clients) s.row(dirLine(c));
+  s.row('  CLIENT WORK IS DISCLOSED PRIVATELY, NOT LISTED HERE');
   s.blank();
   s.row(` EMAIL ${profile.email}   LINKEDIN ${profile.linkedin}`);
   s.row(
@@ -356,6 +360,8 @@ function layoutCard() {
 
 function buildSvg(font, screen) {
   const rects = new Map(); // colour -> [{x,y,w,h}]
+  const W = COLS * CELL_W;
+  const H = screen.rows.length * CELL_H; // the screen is exactly as tall as it needs to be
 
   const push = (color, x, y, w, h) => {
     if (!rects.has(color)) rects.set(color, []);
@@ -409,7 +415,11 @@ function buildSvg(font, screen) {
 
   for (const r of screen.rects) push(r.color, r.x, r.y, r.w, r.h);
 
-  /** merge vertical runs of identical spans so the path data stays small */
+  /**
+   * Merge vertical runs of identical spans so the path data stays small.
+   * The raster stays flat: the CRT feel comes from the scanlines and the
+   * phosphor bloom, not from warping the geometry.
+   */
   const pathFor = (list) => {
     const groups = new Map();
     for (const r of list) {
@@ -440,9 +450,6 @@ function buildSvg(font, screen) {
     }
     return d;
   };
-
-  const W = COLS * CELL_W;
-  const H = screen.rows.length * CELL_H; // the screen is exactly as tall as it needs to be
 
   const layers = [...rects.entries()]
     .map(([color, list]) => `    <path fill="${color}" d="${pathFor(list)}"/>`)
@@ -540,7 +547,6 @@ if (args.includes('--check')) {
   need(profile.email, 'email');
   need(profile.github.replace('GITHUB.COM/', ''), 'github');
   for (const p of profile.projects) need(p.readme || p.name, 'project');
-  for (const c of profile.clients) need(c.readme || c.name, 'client');
   if (missing.length) {
     console.error(
       'profile.json and README.md have drifted:\n' + missing.map((m) => `  - ${m}`).join('\n'),
@@ -566,10 +572,6 @@ if (layout === 'listing') {
 } else {
   screen = layoutCard();
   out = path.join(ROOT, 'assets', 'banner.svg');
-}
-
-if (layout === 'listing' && screen.rows.length !== ROWS) {
-  console.warn(`  ! screen has ${screen.rows.length} rows, expected ${ROWS}`);
 }
 
 const svg = buildSvg(font, screen);
