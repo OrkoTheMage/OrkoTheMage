@@ -12,7 +12,7 @@
 
 ---
 
-## <img src="./assets/icons/bio.svg" alt="Bio" width="20" height="20"> Bio
+## <img src="./assets/icons/bio-v2.svg" alt="Bio" width="20" height="20"> Bio
 
 I'm **Aeryn Grindle**, a full stack engineer based in **Houston, TX**. I build web platforms end to end:
 React and Next.js on the front, Express, MongoDB and Python/Flask behind them. I run
@@ -33,7 +33,7 @@ C:\> TYPE AERYN.TXT
 
 ---
 
-## <img src="./assets/icons/personal.svg" alt="Personal" width="20" height="20"> Personal
+## <img src="./assets/icons/personal-v2.svg" alt="Personal" width="20" height="20"> Personal
 
 | Aspect | Detail |
 |---|---|
@@ -44,7 +44,7 @@ C:\> TYPE AERYN.TXT
 
 ---
 
-## <img src="./assets/icons/projects.svg" alt="Projects" width="20" height="20"> Projects
+## <img src="./assets/icons/projects-v2.svg" alt="Projects" width="20" height="20"> Projects
 
 ### Open source
 
@@ -70,7 +70,7 @@ Happy to walk through any of it on request.
 
 ---
 
-## <img src="./assets/icons/stack.svg" alt="Stack" width="20" height="20"> Stack
+## <img src="./assets/icons/stack-v2.svg" alt="Stack" width="20" height="20"> Stack
 
 **Frontend**: React · Next.js (App Router) · TypeScript · JavaScript (ES6+) · Tailwind CSS · Emotion · Vite · React Three Fiber · react-spring · Leaflet & Google Maps · Component architecture · State management · i18n / localization · Responsive design · Accessibility & semantic HTML
 
@@ -86,7 +86,7 @@ Happy to walk through any of it on request.
 
 ---
 
-## <img src="./assets/icons/contact.svg" alt="Contact" width="20" height="20"> Contact
+## <img src="./assets/icons/contact-v2.svg" alt="Contact" width="20" height="20"> Contact
 
 | Channel | Link |
 |---|---|
