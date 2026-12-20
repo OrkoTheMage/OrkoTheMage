@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="20" viewBox="0 0 21.17 17" role="img" aria-label="Bio">
+  <g transform="translate(-1.41 -3.5)">
+    <rect x="1.41" y="3.5" width="21.17" height="17" rx="3.4" fill="#0d1117"/>
+    <g transform="translate(12 12) scale(1.0435) translate(-12 -12)" fill="none" stroke="#ffffff" stroke-width="1.725" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="6" width="16" height="12" rx="2"/>
+    <path d="M8 10 10.5 12 8 14"/>
+    <line x1="12.5" y1="14" x2="16.5" y2="14"/>
+    </g>
+  </g>
+</svg>

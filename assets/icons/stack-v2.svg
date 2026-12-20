@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Stack">
-  <rect width="24" height="24" rx="6" fill="#0d1117"/>
-  <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 4.5 5 8l7 3.5L19 8z"/>
-    <path d="M5 12l7 3.5L19 12"/>
-    <path d="M5 16l7 3.5L19 16"/>
-  </g>
-</svg>

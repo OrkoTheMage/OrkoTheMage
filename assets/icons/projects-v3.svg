@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 18.82 17" role="img" aria-label="Projects">
+  <g transform="translate(-2.59 -3.5)">
+    <rect x="2.59" y="3.5" width="18.82" height="17" rx="3.4" fill="#0d1117"/>
+    <g transform="translate(12 12) scale(0.9114) translate(-11.5 -13.2)" fill="none" stroke="#ffffff" stroke-width="1.975" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 8a1.8 1.8 0 0 1 1.8-1.8h3.4l1.8 2.2h7.2a1.8 1.8 0 0 1 1.8 1.8v8.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/>
+    </g>
+  </g>
+</svg>

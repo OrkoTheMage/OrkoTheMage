@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 17 17" role="img" aria-label="Personal">
+  <g transform="translate(-3.6 -3.5)">
+    <rect x="3.6" y="3.5" width="17" height="17" rx="3.4" fill="#0d1117"/>
+    <g transform="translate(12 12) scale(0.96) translate(-12 -12.4)" fill="none" stroke="#ffffff" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9" r="3.2"/>
+    <path d="M5.5 19c0-3.2 2.9-5.2 6.5-5.2s6.5 2 6.5 5.2"/>
+    </g>
+  </g>
+</svg>

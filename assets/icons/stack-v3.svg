@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="20" viewBox="0 0 16.14 17" role="img" aria-label="Stack">
+  <g transform="translate(-3.93 -3.5)">
+    <rect x="3.93" y="3.5" width="16.14" height="17" rx="3.23" fill="#0d1117"/>
+    <g transform="translate(12 12) scale(0.8571) translate(-12 -12)" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.5 5 8l7 3.5L19 8z"/>
+    <path d="M5 12l7 3.5L19 12"/>
+    <path d="M5 16l7 3.5L19 16"/>
+    </g>
+  </g>
+</svg>
