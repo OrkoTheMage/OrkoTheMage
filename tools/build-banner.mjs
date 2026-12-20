@@ -153,9 +153,46 @@ class Screen {
     const left = x === 'center' ? Math.round((COLS * CELL_W - artWidth) / 2) : x;
     const half = Math.max(1, Math.floor(cell / 2));
 
-    for (let r = 0; r < rows.length; r++) {
+    /**
+     * The box in the art is often padded unevenly: more air above the
+     * lettering than below it. The top gap wins, so blank side-bar rows are
+     * inserted under the artwork until the bottom gap matches.
+     */
+    const sideL = rows[1] ? rows[1][first] : '█';
+    const sideR = rows[1] ? rows[1][last] : '█';
+    const isBlankRow = (r) => {
+      const line = rows[r];
       for (let c = first; c <= last; c++) {
-        const ch = rows[r][c];
+        const ch = line[c];
+        if (!ch || ch === ' ') continue;
+        if (c === first || c === last) continue; // the side bars
+        return false;
+      }
+      return true;
+    };
+    const interior = rows.length - 2;
+    const content = [];
+    for (let r = 1; r <= interior; r++) if (!isBlankRow(r)) content.push(r);
+    let draw = rows;
+    if (content.length) {
+      const topGap = content[0] - 1;
+      const bottomGap = interior - content[content.length - 1];
+      const pad = Math.max(0, topGap - bottomGap);
+      if (pad > 0) {
+        draw = rows.slice(0, rows.length - 1);
+        for (let i = 0; i < pad; i++) {
+          const blank = new Array(width).fill(' ');
+          blank[first] = sideL;
+          blank[last] = sideR;
+          draw.push(blank);
+        }
+        draw.push(rows[rows.length - 1]);
+      }
+    }
+
+    for (let r = 0; r < draw.length; r++) {
+      for (let c = first; c <= last; c++) {
+        const ch = draw[r][c];
         if (!ch || ch === ' ') continue;
         const px = left + (c - first) * cell;
         const top = y + r * cell;
@@ -178,7 +215,7 @@ class Screen {
         }
       }
     }
-    return { left, width: artWidth, height: rows.length * cell };
+    return { left, width: artWidth, height: draw.length * cell };
   }
 
   /** framed interior row */
@@ -263,6 +300,7 @@ function layoutCard() {
   s.border('┌', '─', '┐');
   s.blank();
   s.blank(); // reserved for the ASCII art
+  s.blank();
   s.blank();
   s.blank();
   s.row(
