@@ -1,0 +1,494 @@
+#!/usr/bin/env node
+/**
+ * build-banner.mjs — generates the CRT/DOS banner(s) for the profile README.
+ *
+ * The glyphs are the real 8x16 VGA console font that ships with the system
+ * (/usr/share/consolefonts/Lat15-VGA16.psf.gz), parsed straight out of the
+ * PSF1 file. Every character on screen is a hand-placed phosphor pixel, so
+ * the result is a genuine 80x25 text-mode screen rather than a font that
+ * merely looks blocky.
+ *
+ * Content lives in profile.json, never in this file, so the banner can be
+ * regenerated without touching the renderer.
+ *
+ * Usage:
+ *   node tools/build-banner.mjs                 # assets/banner.svg          (identity card)
+ *   node tools/build-banner.mjs --layout listing # assets/banner-listing.svg (dir listing)
+ *   node tools/build-banner.mjs --palette amber  # same layouts, amber phosphor
+ *   node tools/build-banner.mjs --check           # drift check against README.md
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const FONT = '/usr/share/consolefonts/Lat15-VGA16.psf.gz';
+
+const COLS = 80;
+const ROWS = 25;
+const CELL_W = 8;
+const CELL_H = 16;
+const INNER = COLS - 2;
+
+/**
+ * Phosphor palettes. `green` is the Grue terminal green (#39ff14); `amber`
+ * is the classic amber CRT. Pick with --palette.
+ */
+const PALETTES = {
+  green: {
+    hot: '#d9ffca',   // brightest: the ASCII art, the prompt, the cursor
+    body: '#39ff14',  // Grue neon green, the main phosphor
+    dim: '#1c8a0c',   // frame rules and dither
+    tube: ['#060906', '#030503', '#010201'],
+    label: 'P1 GREEN PHOSPHOR',
+  },
+  amber: {
+    hot: '#ffe9a8',
+    body: '#ffb000',
+    dim: '#e09a00',
+    tube: ['#130f08', '#0b0905', '#060504'],
+    label: 'AMBER PHOSPHOR',
+  },
+};
+
+let P = PALETTES.green;
+
+const profile = JSON.parse(fs.readFileSync(path.join(ROOT, 'profile.json'), 'utf8'));
+
+/* ------------------------------------------------------------------ font -- */
+
+function loadFont(file) {
+  const raw = zlib.gunzipSync(fs.readFileSync(file));
+  if (raw[0] !== 0x36 || raw[1] !== 0x04) throw new Error('not a PSF1 font');
+
+  const GLYPHS = 256;
+  const HEADER = 6; // magic(2) + mode(1) + charsize(2), as laid out by this font
+  const glyphData = raw.subarray(HEADER, HEADER + GLYPHS * CELL_H);
+
+  const tableStart = HEADER + GLYPHS * CELL_H;
+  const count = Math.floor((raw.length - tableStart) / 2);
+  const u16 = new Uint16Array(raw.buffer, raw.byteOffset + tableStart, count);
+
+  const map = new Map();
+  let glyph = 0;
+  let i = 0;
+  while (i < u16.length) {
+    if (u16[i] === 0xffff) {
+      if (u16[i + 1] === 0xffff) break;
+      glyph++;
+      i++;
+      continue;
+    }
+    if (!map.has(u16[i])) map.set(u16[i], glyph);
+    i++;
+  }
+
+  const glyphFor = (ch) => {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x20 && cp <= 0x7e) return cp; // ASCII is CP437-ordered
+    const g = map.get(cp);
+    if (g === undefined) {
+      console.warn(`  ! no glyph for ${JSON.stringify(ch)} (U+${cp.toString(16)})`);
+      return 0x3f;
+    }
+    return g;
+  };
+
+  /**
+   * 16 rows of one byte each (MSB = leftmost pixel).
+   * The console font draws box/block glyphs with stray marks in the last two
+   * rows (the feet of the double-line characters), which read as a dotted
+   * line on screen. Those rows are cleared for the box and block ranges.
+   */
+  const bitmap = (ch) => {
+    const cp = ch.codePointAt(0);
+    const g = glyphFor(ch);
+    const off = g * CELL_H;
+    const rows = [];
+    const boxOrBlock = cp >= 0x2500 && cp <= 0x259f;
+    for (let r = 0; r < CELL_H; r++) {
+      rows.push(boxOrBlock && r >= 14 ? 0 : glyphData[off + r]);
+    }
+    return rows;
+  };
+
+  return { bitmap };
+}
+
+/* --------------------------------------------------------------- drawing -- */
+
+/** A screen is 25 rows of 80 cells, plus optional oversized text layers. */
+class Screen {
+  constructor() {
+    this.rows = [];
+    this.big = [];
+    this.rects = [];
+  }
+
+  /** free-standing pixel art (block characters), drawn in pixel units */
+  ascii(lines, { cell = 4, x = 0, y = 0, solid = P.hot, shade = P.body }) {
+    const cols = Math.max(...lines.map((l) => l.length));
+    const width = cols * cell;
+    const left = x === 'center' ? Math.round((COLS * CELL_W - width) / 2) : x;
+    for (let r = 0; r < lines.length; r++) {
+      for (let c = 0; c < lines[r].length; c++) {
+        const ch = lines[r][c];
+        const px = left + c * cell;
+        const py = y + r * cell;
+        if (ch === '█' || ch === '#') {
+          this.rects.push({ color: solid, x: px, y: py, w: cell, h: cell });
+        } else if (ch === '░' || ch === '▒') {
+          // 50% dither, the way a DOS shade character reads on a phosphor
+          const half = Math.max(1, Math.floor(cell / 2));
+          this.rects.push({ color: shade, x: px, y: py, w: half, h: half });
+          this.rects.push({
+            color: shade,
+            x: px + half,
+            y: py + half,
+            w: cell - half,
+            h: cell - half,
+          });
+        }
+      }
+    }
+    return { left, width, height: lines.length * cell };
+  }
+
+  /** framed interior row */
+  row(text, color = P.body) {
+    if (text.length > INNER) {
+      console.warn(`  ! row too long (${text.length} > ${INNER}): ${text}`);
+    }
+    const line = ` ${text}`.slice(0, INNER);
+    const cells = [];
+    for (const ch of `│${line.padEnd(INNER)}│`) cells.push({ ch, color });
+    this.rows.push(cells);
+  }
+
+  blank() {
+    this.row('');
+  }
+
+  border(l, m, r) {
+    const cells = [];
+    for (const ch of l + m.repeat(INNER) + r) cells.push({ ch, color: P.dim });
+    this.rows.push(cells);
+  }
+
+  /** free-standing row outside the frame (the prompt line) */
+  bare(text, color = P.body) {
+    const cells = [];
+    for (const ch of text) cells.push({ ch, color });
+    while (cells.length < COLS) cells.push({ ch: ' ', color });
+    this.rows.push(cells);
+  }
+
+  /** oversized text, drawn in pixel units rather than character cells */
+  bigText(text, x, y, scale = 2, color = P.hot) {
+    this.big.push({ text, x, y, scale, color });
+  }
+}
+
+/* ---------------------------------------------------------------- layout -- */
+
+const dirLine = ({ name, desc, stack }) =>
+  `  ${name.padEnd(16)} ${'DIR'.padEnd(4)} ${desc.padEnd(38)} ${stack}`;
+
+/** Layout 1: a DOS DIR session over the project and client directories. */
+function layoutListing() {
+  const s = new Screen();
+
+  const left = ` ${profile.name}  ·  ${profile.role}`;
+  const right = `${profile.location}  ·  ${profile.handle}`;
+
+  s.border('┌', '─', '┐');
+  s.row(left + ' '.repeat(INNER - left.length - right.length) + right, P.hot);
+  s.border('├', '─', '┤');
+  s.blank();
+  s.row('C:\\> DIR C:\\PROJECTS', P.hot);
+  s.blank();
+  s.row(`  ${'NAME'.padEnd(16)} ${'TYPE'.padEnd(4)} ${'DESCRIPTION'.padEnd(38)} STACK`);
+  for (const p of profile.projects) s.row(dirLine(p));
+  s.row('C:\\> DIR C:\\CLIENTS', P.hot);
+  for (const c of profile.clients) s.row(dirLine(c));
+  s.blank();
+  s.row(` EMAIL ${profile.email}   LINKEDIN ${profile.linkedin}`);
+  s.row(
+    ` STUDIO ${profile.studio}   PORTFOLIO ${profile.portfolio}   ${profile.github}`.slice(
+      0,
+      INNER,
+    ),
+  );
+  s.border('└', '─', '┘');
+  s.bare(' C:\\> ', P.hot);
+
+  return s;
+}
+
+/**
+ * Layout 2: an identity card. Nothing here ages quickly: no project list, no
+ * repo names, nothing that has to be edited when the work changes. The name
+ * is the block-character ASCII art in assets/ascii.txt, scaled down to fit.
+ */
+function layoutCard() {
+  const s = new Screen();
+
+  s.border('┌', '─', '┐');
+  s.blank();
+  s.blank(); // reserved for the ASCII art
+  s.blank();
+  s.blank();
+  s.row(
+    `  ${profile.role}   ·   ${profile.studio}   ·   ${profile.location}`,
+    P.hot,
+  );
+  s.border('├', '─', '┤');
+  s.blank();
+  s.row(`  ${profile.tagline}`);
+  s.blank();
+  s.row(`  STACK     ${profile.stack[0]}`.slice(0, INNER));
+  for (const line of profile.stack.slice(1)) s.row(`            ${line}`.slice(0, INNER));
+  s.blank();
+  s.row(`  MAIL      ${profile.email}`);
+  s.row(`  STUDIO    ${profile.studio}`);
+  s.row(`  PORTFOLIO ${profile.portfolio}`);
+  s.row(`  CODE      ${profile.github}`);
+  s.row(`  LINKEDIN  ${profile.linkedin}`);
+  s.border('└', '─', '┘');
+  s.bare(' C:\\> ', P.hot);
+
+  // the name, drawn from assets/ascii.txt, sized down to fit the screen
+  const art = fs
+    .readFileSync(path.join(ROOT, 'assets', 'ascii.txt'), 'utf8')
+    .replace(/\n$/, '')
+    .split('\n');
+  s.ascii(art, { cell: 4, x: 'center', y: 20, solid: P.body, shade: P.dim });
+  return s;
+}
+
+/* ------------------------------------------------------------------- svg -- */
+
+function buildSvg(font, screen) {
+  const rects = new Map(); // colour -> [{x,y,w,h}]
+
+  const push = (color, x, y, w, h) => {
+    if (!rects.has(color)) rects.set(color, []);
+    rects.get(color).push({ x, y, w, h });
+  };
+
+  for (let y = 0; y < screen.rows.length; y++) {
+    for (let x = 0; x < COLS; x++) {
+      const cell = screen.rows[y][x];
+      const bmp = font.bitmap(cell.ch);
+      for (let r = 0; r < CELL_H; r++) {
+        const byte = bmp[r];
+        if (!byte) continue;
+        let c = 0;
+        while (c < CELL_W) {
+          if (!(byte & (1 << (7 - c)))) {
+            c++;
+            continue;
+          }
+          let run = 1;
+          while (c + run < CELL_W && byte & (1 << (7 - c - run))) run++;
+          push(cell.color, x * CELL_W + c, y * CELL_H + r, run, 1);
+          c += run;
+        }
+      }
+    }
+  }
+
+  for (const layer of screen.big) {
+    let cx = layer.x;
+    for (const ch of layer.text) {
+      const bmp = font.bitmap(ch);
+      for (let r = 0; r < CELL_H; r++) {
+        const byte = bmp[r];
+        if (!byte) continue;
+        let c = 0;
+        while (c < CELL_W) {
+          if (!(byte & (1 << (7 - c)))) {
+            c++;
+            continue;
+          }
+          let run = 1;
+          while (c + run < CELL_W && byte & (1 << (7 - c - run))) run++;
+          push(layer.color, cx + c * layer.scale, layer.y + r * layer.scale, run * layer.scale, layer.scale);
+          c += run;
+        }
+      }
+      cx += CELL_W * layer.scale;
+    }
+  }
+
+  for (const r of screen.rects) push(r.color, r.x, r.y, r.w, r.h);
+
+  /** merge vertical runs of identical spans so the path data stays small */
+  const pathFor = (list) => {
+    const groups = new Map();
+    for (const r of list) {
+      const key = `${r.x}:${r.w}:${r.h}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(r.y);
+    }
+    let d = '';
+    for (const [key, ys] of groups) {
+      const [x, w, h] = key.split(':').map(Number);
+      ys.sort((a, b) => a - b);
+      let start = ys[0];
+      let prev = ys[0];
+      const flush = () => {
+        // the span runs from `start` to `prev + h`
+        d += `M${x} ${start}h${w}v${prev - start + h}h-${w}z`;
+      };
+      for (let i = 1; i < ys.length; i++) {
+        if (ys[i] === prev + h) {
+          prev = ys[i];
+          continue;
+        }
+        flush();
+        start = ys[i];
+        prev = ys[i];
+      }
+      flush();
+    }
+    return d;
+  };
+
+  const W = COLS * CELL_W;
+  const H = screen.rows.length * CELL_H; // the screen is exactly as tall as it needs to be
+
+  const layers = [...rects.entries()]
+    .map(([color, list]) => `    <path fill="${color}" d="${pathFor(list)}"/>`)
+    .join('\n');
+
+  // blinking block cursor, sitting just after the last character printed
+  const last = screen.rows[screen.rows.length - 1];
+  let cursorCol = -1;
+  for (let i = last.length - 1; i >= 0; i--) {
+    if (last[i].ch !== ' ') {
+      cursorCol = i;
+      break;
+    }
+  }
+  const cursor = {
+    x: (cursorCol + 1) * CELL_W,
+    y: (screen.rows.length - 1) * CELL_H,
+  };
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aeryn Grindle, Full Stack Software Engineer">
+  <defs>
+    <linearGradient id="tube" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="${P.tube[0]}"/>
+      <stop offset="0.5" stop-color="${P.tube[1]}"/>
+      <stop offset="1" stop-color="${P.tube[2]}"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.44" r="0.85">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.88" stop-color="#000" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0.015"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scanlines" width="1" height="2" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#000" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="bloom" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3.4" result="wide"/>
+      <feComponentTransfer in="wide" result="wideDim">
+        <feFuncA type="linear" slope="0.55"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="tight"/>
+      <feComponentTransfer in="tight" result="tightDim">
+        <feFuncA type="linear" slope="0.85"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="wideDim"/>
+        <feMergeNode in="tightDim"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      @keyframes crt-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0.05 } }
+      .cursor { animation: crt-blink 1.05s steps(1, end) infinite; }
+    </style>
+  </defs>
+
+  <rect width="${W}" height="${H}" fill="url(#tube)"/>
+
+  <g filter="url(#bloom)">
+${layers}
+    <rect class="cursor" x="${cursor.x}" y="${cursor.y}" width="${CELL_W}" height="12" fill="${P.hot}"/>
+  </g>
+
+  <rect width="${W}" height="${H}" fill="url(#scanlines)" style="mix-blend-mode:multiply"/>
+  <rect width="${W}" height="${H}" fill="url(#glass)"/>
+  <rect width="${W}" height="${H}" fill="url(#vignette)"/>
+</svg>
+`;
+}
+
+/* ------------------------------------------------------------------ main -- */
+
+const args = process.argv.slice(2);
+
+if (args.includes('--check')) {
+  // drift guard: everything in profile.json must still be present in README.md
+  const norm = (s) =>
+    s
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '');
+  const readme = norm(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8'));
+  const missing = [];
+  const need = (needle, label) => {
+    if (!readme.includes(norm(needle))) missing.push(`${label}: ${needle}`);
+  };
+  need(profile.name, 'name');
+  need(profile.role.split(' ')[0], 'role');
+  need(profile.studio, 'studio');
+  need(profile.email, 'email');
+  need(profile.github.replace('GITHUB.COM/', ''), 'github');
+  for (const p of profile.projects) need(p.readme || p.name, 'project');
+  for (const c of profile.clients) need(c.readme || c.name, 'client');
+  if (missing.length) {
+    console.error(
+      'profile.json and README.md have drifted:\n' + missing.map((m) => `  - ${m}`).join('\n'),
+    );
+    process.exit(1);
+  }
+  console.log('profile.json and README.md agree.');
+  process.exit(0);
+}
+
+const paletteName = args.includes('--palette') ? args[args.indexOf('--palette') + 1] : 'green';
+if (!PALETTES[paletteName]) throw new Error(`unknown palette: ${paletteName}`);
+P = PALETTES[paletteName];
+
+const layout = args.includes('--layout') ? args[args.indexOf('--layout') + 1] : 'card';
+const font = loadFont(FONT);
+
+let screen;
+let out;
+if (layout === 'listing') {
+  screen = layoutListing();
+  out = path.join(ROOT, 'assets', 'banner-listing.svg');
+} else {
+  screen = layoutCard();
+  out = path.join(ROOT, 'assets', 'banner.svg');
+}
+
+if (layout === 'listing' && screen.rows.length !== ROWS) {
+  console.warn(`  ! screen has ${screen.rows.length} rows, expected ${ROWS}`);
+}
+
+const svg = buildSvg(font, screen);
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, svg);
+console.log(`wrote ${path.relative(ROOT, out)} (${(svg.length / 1024).toFixed(1)} KB)`);

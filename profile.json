@@ -1,0 +1,93 @@
+{
+  "name": "AERYN GRINDLE",
+  "role": "FULL STACK SOFTWARE ENGINEER",
+  "studio": "ROBUST COMPUTER",
+  "location": "HOUSTON, TX",
+  "handle": "ORKO_THEMAGE",
+  "tagline": "I BUILD PRODUCTION WEB PLATFORMS, SECURE PORTALS, TERMINAL TOOLS AND GAMES",
+  "email": "AERYNGRINDLE@GMAIL.COM",
+  "linkedin": "/IN/AERYN-GRINDLE",
+  "portfolio": "GRUE.VERCEL.APP",
+  "github": "GITHUB.COM/ORKOTHEMAGE",
+  "stack": [
+    "REACT \u00b7 NEXTJS \u00b7 TYPESCRIPT \u00b7 EXPRESS \u00b7 MONGO \u00b7 PYTHON \u00b7 FLASK",
+    "TAILWIND \u00b7 VITE \u00b7 REST \u00b7 RBAC \u00b7 JWT \u00b7 CSRF \u00b7 TOTP \u00b7 CYPRESS",
+    "VERCEL \u00b7 RAILWAY \u00b7 DNS \u00b7 SEO \u00b7 SENTRY"
+  ],
+  "projects": [
+    {
+      "name": "ROBUST-COMPUTER",
+      "desc": "STUDIO PLATFORM + FIELD NOTES ENGINE",
+      "stack": "REACT MONGO",
+      "readme": "Robust Computer"
+    },
+    {
+      "name": "GRUE",
+      "desc": "TERMINAL PORTFOLIO",
+      "stack": "NEXTJS MONGO",
+      "readme": "Grue"
+    },
+    {
+      "name": "SIGIL",
+      "desc": "TEXT ADVENTURE, 150+ VERB PARSER",
+      "stack": "VANILLA JS",
+      "readme": "Sigil"
+    },
+    {
+      "name": "IN-BETWEEN",
+      "desc": "CARD GAME, THREE MODES",
+      "stack": "VANILLA JS",
+      "readme": "In-Between"
+    },
+    {
+      "name": "JS-PRESENTER",
+      "desc": "SLIDE DECK FRAMEWORK",
+      "stack": "REACT VITE",
+      "readme": "JS-Presenter"
+    },
+    {
+      "name": "CLI-PRESENTER",
+      "desc": "TERMINAL PRESENTATIONS, NETWORKING",
+      "stack": "NODE ASCII",
+      "readme": "CLI-Presenter"
+    },
+    {
+      "name": "MAHJONG",
+      "desc": "SCOREKEEPER",
+      "stack": "NEXTJS REACT",
+      "readme": "Zung Jung Mahjong"
+    },
+    {
+      "name": "TODO",
+      "desc": "PACKAGED PYTHON TODO CLI",
+      "stack": "PYTHON 3",
+      "readme": "Orko's To-Do Tool"
+    }
+  ],
+  "clients": [
+    {
+      "name": "PREMIER-TAX",
+      "desc": "CPA PORTAL + SITE, 4-TIER RBAC",
+      "stack": "REACT MONGO",
+      "readme": "Premier Tax"
+    },
+    {
+      "name": "CHP",
+      "desc": "UK MEDICAL PLATFORM, 800+ CLINICS",
+      "stack": "NEXTJS MONGO",
+      "readme": "Champion Health Plus"
+    },
+    {
+      "name": "GOQR",
+      "desc": "QR ANALYTICS, R3F 3D LANDING",
+      "stack": "NEXTJS R3F",
+      "readme": "GOQR"
+    },
+    {
+      "name": "MCDUFFIE",
+      "desc": "APARTMENTS SITE + MAPS LOCATOR",
+      "stack": "NEXTJS LEAFLET",
+      "readme": "McDuffie"
+    }
+  ]
+}
