@@ -108,8 +108,6 @@ Happy to walk through any of it on request.
 | **LinkedIn** | [linkedin.com/in/aeryn-grindle-5730002b5](https://linkedin.com/in/aeryn-grindle-5730002b5) |
 | **Studio** | [robust.computer](https://www.robust.computer/) |
 | **Portfolio** | [grue.vercel.app](https://grue.vercel.app/) |
-| **Codewars** | [codewars.com/users/OrkoTheMage](https://www.codewars.com/users/OrkoTheMage) |
-| **Ko-fi** | [ko-fi.com/orkothemage](https://ko-fi.com/orkothemage) |
 
 **Always happy to talk about** platform architecture, publishing pipelines, terminal UIs, text adventures (MUDS), or anything that renders in ASCII, 
 
