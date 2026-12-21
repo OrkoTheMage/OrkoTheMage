@@ -73,6 +73,12 @@ C:\> TYPE AERYN.TXT
 | [**Sigil: The City of Doors**](https://github.com/OrkoTheMage/Sigil-The-City-of-Doors) · [live](https://orkothemage.github.io/Sigil-The-City-of-Doors/sigil.html) | A browser text adventure with 21 interconnected rooms, inventory, turn-based combat, an economy, and a parser recognising **150+ command verbs**. | Vanilla JS · HTML · CSS · zero dependencies |
 | [**In-Between**](https://github.com/Homies-LLC/In-Between) · [live](https://homies-llc.github.io/In-Between/) | A card game with three modes (In-Between, Classic, Texas Hold'em), card art, audio and a retro arcade front end. | Vanilla JS · HTML · CSS |
 
+#### Snippets
+
+| Project | What it is |
+|---|---|
+| [**Codewars**](https://github.com/OrkoTheMage/codewars) | Solutions (or 'Kata's as they're called) on the website [Codewars](https://www.codewars.com/).  Code challenges covering fundamentals, algorithms, bug fixes, refactoring, and puzzles. Auto-graded with real unit-testing frameworks |
+
 ### Client Work
 
 Most of what I build is for clients, so the specifics live in my resume and on LinkedIn rather than
